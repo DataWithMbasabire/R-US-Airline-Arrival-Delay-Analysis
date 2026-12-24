@@ -3,15 +3,12 @@
 # MONTHLY AVERAGE ARRIVAL DELAYS BY AIRLINE (2013)
 ############################################################
 
-
 # 1. INSTALL PACKAGES 
 ############################################################
-
 # Uncomment if packages are not installed
 
 # install.packages("tidyverse")
 # install.packages("nycflights13")
-
 
 # 2. LOAD LIBRARIES
 ############################################################
@@ -19,13 +16,11 @@
 library(tidyverse)
 library(nycflights13)
 
-
 # 3. EXPLORE DATASETS
 ############################################################
 
 View(flights)
 View(airlines)
-
 
 # 4. PREPARE DATASET
 ############################################################
@@ -40,7 +35,6 @@ flights_data <- flights %>%
 # Negative value = Flight arrived early
 # Zero = Flight arrived on time
 # NA = Missing arrival delay information
-
 
 # 5. FILTER SELECTED AIRLINES
 ############################################################
@@ -68,7 +62,6 @@ delay_monthly <- flights_data %>%
                                  na.rm = TRUE),
             .groups = "drop")
 
-
 # 8. IDENTIFY MONTH WITH LOWEST AVERAGE DELAY
 ############################################################
 
@@ -81,7 +74,6 @@ delay_monthly <- delay_monthly %>%
     )
   ) %>%
   ungroup()
-
 
 # 9. ASSIGN BAR COLOURS
 ############################################################
@@ -98,7 +90,6 @@ delay_monthly <- delay_monthly %>%
       TRUE ~ "darkred"
     )
   )
-
 
 # 10. CREATE THE GRAPH
 ############################################################
@@ -226,12 +217,10 @@ delay_plot <- ggplot(
     panel.spacing = unit(0.15, "cm")
   )
 
-
 # 11. DISPLAY GRAPH
 ############################################################
 
 print(delay_plot)
-
 
 # 12. SAVE GRAPH
 ############################################################
@@ -245,12 +234,10 @@ ggsave(
   bg = "white"
 )
 
-
 # 13. VIEW MONTHLY SUMMARY
 ############################################################
 
 View(delay_monthly)
-
 
 # 14. DISPLAY BEST MONTH FOR EACH AIRLINE
 ############################################################
@@ -266,19 +253,4 @@ best_month_summary <- delay_monthly %>%
 
 print(best_month_summary)
 
-#DOWNLOAD FILES
-#---------------------------------------
 
-# Export the flights dataset as CSV
-write.csv(
-  flights,
-  "nyc_flights_2013.csv",
-  row.names = FALSE
-)
-
-
-write.csv(
-  flights,"E:\MY_COURSES\R STUDIO\Advanced_ggplot_Join_function",
-  row.names = FALSE)
-
-write.csv(airlines, "airlines.csv", row.names = FALSE)
