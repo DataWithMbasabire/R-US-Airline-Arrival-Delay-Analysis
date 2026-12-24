@@ -73,8 +73,6 @@ Missing values were excluded when calculating monthly averages.
 
 ## 📊 Data Vizualization
 
-### Monthly Average Arrival Delays by Airline (2013)
-
 ![Monthly Average Arrival Delays by Airline](monthly_airline_delays_2013.png)
 
 The vizualization compares monthly average arrival delays across the four selected airlines.
