@@ -7,31 +7,25 @@
 
 ## 📌 Project Overview
 
-This project explores monthly average arrival delays among four major US airlines using the **NYC Flights 2013 dataset**.
+This project investigates monthly variations in average flight arrival delays among four major US airlines operating from New York City airports in 2013.
+Using the NYC Flights 2013 dataset, the analysis explores airline arrival punctuality by calculating monthly average arrival delays and comparing performance across airlines.
 
-The analysis was conducted using **R, tidyverse, dplyr, lubridate, and ggplot2** to investigate monthly variations in airline arrival punctuality.
+The analysis was conducted using R and the tidyverse ecosystem, applying data selection, filtering, joining, date extraction, grouping, summarisation, and data visualisation techniques.
+The final visualisation uses a faceted bar chart to compare monthly arrival delay patterns and highlights the month with the lowest average arrival delay for each airline. 
 
-The project focuses on four airlines:
-
-- American Airlines Inc.
-- Delta Air Lines Inc.
-- JetBlue Airways
-- United Air Lines Inc.
-
-The analysis identifies the month with the lowest average arrival delay for each airline and visualises monthly patterns using faceted bar charts.
+- **Airlines Included:** American Airlines Inc., Delta Air Lines Inc., JetBlue Airways, and United Air Lines Inc.
+- **Main Analytical Question:** How does average arrival delay vary across months and airlines, and which month records the lowest average arrival delay for each airline?
 
 ---
 
 ## 🎯 Project Objectives
 
-The objectives of this project are to:
-
-1. Analyse monthly average arrival delays for four selected airlines.
-2. Compare airline arrival punctuality throughout 2013.
-3. Identify the month with the lowest average arrival delay for each airline.
-4. Distinguish between positive and negative average arrival delays.
-5. Develop an informative visualisation using ggplot2.
-6. Demonstrate practical skills in data manipulation, joining, aggregation, and visualisation using R.
+The project aims to:
+- Examine monthly average arrival delays for four selected airlines.
+- Compare airline arrival delay patterns throughout 2013.
+- Identify the month with the lowest average arrival delay for each airline.
+- Distinguish between positive and negative average arrival delays.
+- Visualize differences in airline arrival punctuality using ggplot2.
 
 ---
 
@@ -77,122 +71,13 @@ Missing values were excluded when calculating monthly averages.
 
 ---
 
-## 🛠️ Tools and Technologies
-
-The following tools and R packages were used:
-
-| Tool / Package | Purpose |
-|----------------|---------|
-| R | Data analysis and statistical programming |
-| RStudio | Development environment |
-| tidyverse | Data manipulation and visualisation |
-| dplyr | Data filtering, joining, grouping, and summarising |
-| ggplot2 | Data visualisation |
-| lubridate | Date and time manipulation |
-| nycflights13 | Source dataset |
-| GitHub | Project documentation and version control |
-
----
-
-## 🔍 Data Analysis Workflow
-
-The analysis followed six main steps.
-
-### Step 1: Data Preparation
-
-Relevant variables were selected from the flights dataset and joined with airline names.
-
-```r
-flights_data <- flights %>%
-  select(carrier, time_hour, arr_delay) %>%
-  left_join(airlines, by = "carrier")
-```
-
-### Step 2: Filter Selected Airlines
-
-The analysis focused on four airlines.
-
-```r
-flights_data <- flights_data %>%
-  filter(name %in% c(
-    "American Airlines Inc.",
-    "Delta Air Lines Inc.",
-    "JetBlue Airways",
-    "United Air Lines Inc."
-  ))
-```
-
-### Step 3: Extract Month
-
-The month was extracted from the scheduled departure date.
-
-```r
-flights_data <- flights_data %>%
-  mutate(
-    month = month(
-      time_hour,
-      label = TRUE,
-      abbr = FALSE
-    )
-  )
-```
-
-### Step 4: Calculate Monthly Average Arrival Delays
-
-Monthly average arrival delays were calculated for each airline.
-
-```r
-delay_monthly <- flights_data %>%
-  group_by(name, month) %>%
-  summarise(
-    avg_arr_delay = mean(
-      arr_delay,
-      na.rm = TRUE
-    ),
-    .groups = "drop"
-  )
-```
-
-### Step 5: Identify the Lowest Average Delay Month
-
-The month with the lowest average arrival delay was identified separately for each airline.
-
-```r
-delay_monthly <- delay_monthly %>%
-  group_by(name) %>%
-  mutate(
-    best_month = avg_arr_delay == min(
-      avg_arr_delay,
-      na.rm = TRUE
-    )
-  ) %>%
-  ungroup()
-```
-
-### Step 6: Assign Colours for Visualisation
-
-Conditional colours were assigned to distinguish monthly arrival delay patterns.
-
-```r
-delay_monthly <- delay_monthly %>%
-  mutate(
-    delay_color = case_when(
-      best_month ~ "gold",
-      avg_arr_delay < 0 ~ "darkgreen",
-      TRUE ~ "darkred"
-    )
-  )
-```
-
----
-
-## 📊 Data Visualisation
+## 📊 Data Vizualization
 
 ### Monthly Average Arrival Delays by Airline (2013)
 
 ![Monthly Average Arrival Delays by Airline](monthly_airline_delays_2013.png)
 
-The visualisation compares monthly average arrival delays across the four selected airlines.
+The vizualization compares monthly average arrival delays across the four selected airlines.
 
 Each airline is displayed in a separate panel, allowing monthly patterns to be compared.
 
@@ -202,9 +87,7 @@ Each airline is displayed in a separate panel, allowing monthly patterns to be c
 - 🟩 **Dark Green:** Negative average arrival delay (early arrivals on average).
 - 🟥 **Dark Red:** Positive average arrival delay (late arrivals on average).
 
-The graph uses a consistent Y-axis scale across all four airlines.
-
-**Note:** The displayed Y-axis ranges from -10 to +20 minutes. Values outside this range may be visually truncated.
+The gold bars identify the best-performing month in terms of the lowest average arrival delay for each airline.
 
 ---
 
@@ -240,183 +123,17 @@ The visualisation reveals several patterns in airline arrival delays.
 - **September** has the lowest average arrival delay.
 - May, October, and November also record negative average delays.
 
-### 🏆 Months with the Lowest Average Arrival Delay
-
-| Airline | Lowest Average Delay Month |
-|---------|----------------------------|
-| American Airlines | September |
-| Delta Air Lines | October |
-| JetBlue Airways | October |
-| United Air Lines | September |
-
-These findings are based on the monthly average arrival delays displayed in the visualisation.
-
 ---
 
-## 💡 Key Insights
+## 💡 Key Analytical Insights
 
-The analysis highlights several important observations:
+The results highlight several important observations:
 
-**1. Arrival punctuality varies across airlines.**
-
-Different airlines exhibit different monthly average arrival delay patterns.
-
-**2. September and October show favourable results.**
-
-All four airlines record their lowest average arrival delays in either September or October.
-
-**3. Summer months show relatively higher delays for several airlines.**
-
-June and July have comparatively high average arrival delays for some airlines.
-
-**4. Negative average delays indicate early arrivals on average.**
-
-A negative monthly average does not mean that every flight arrived early.
-
-**5. Monthly analysis provides useful insights.**
-
-Examining monthly averages reveals variations that may be hidden in annual averages.
-
----
-
-## 🚀 How to Run the Project
-
-### 1. Install Required Packages
-
-Open RStudio and run:
-
-```r
-install.packages("tidyverse")
-install.packages("nycflights13")
-```
-
-### 2. Load Libraries
-
-```r
-library(tidyverse)
-library(nycflights13)
-```
-
-### 3. Run the Analysis
-
-Open the R script:
-
-`airline_delay_analysis.R`
-
-Run the script in RStudio.
-
-### 4. Generate the Visualisation
-
-The script generates a faceted bar chart comparing monthly average arrival delays.
-
-### 5. Export the Graph
-
-The graph can be saved using:
-
-```r
-ggsave(
-  filename = "monthly_airline_delays_2013.png",
-  plot = delay_plot,
-  width = 12,
-  height = 8,
-  dpi = 300,
-  bg = "white"
-)
-```
-
----
-
-## 📁 Project Structure
-
-```text
-nyc-flights-arrival-delay-analysis/
-│
-├── README.md
-│
-├── airline_delay_analysis.R
-│
-├── nyc_flights_arrival_delay_analysis.Rmd
-│
-├── data/
-│   └── nyc_flights_2013.zip
-│
-└── monthly_airline_delays_2013.png
-```
-
-### File Descriptions
-
-- **README.md:** Project documentation, methodology, and findings.
-- **airline_delay_analysis.R:** Complete R script for data preparation, analysis, and visualisation.
-- **nyc_flights_arrival_delay_analysis.Rmd:** Reproducible R Markdown report.
-- **nyc_flights_2013.zip:** Compressed NYC Flights 2013 dataset.
-- **monthly_airline_delays_2013.png:** Final data visualisation.
-
----
-
-## ⚠️ Project Limitations
-
-This analysis has several limitations:
-
-1. Only four airlines were selected.
-2. The analysis covers flights departing from NYC airports in 2013.
-3. Monthly averages do not capture variation among individual flights.
-4. Missing arrival delay observations were excluded.
-5. The analysis does not investigate the causes of delays.
-6. The graph uses a restricted Y-axis range, which may truncate some values.
-
----
-
-## 🔮 Future Improvements
-
-Future work could include:
-
-- Comparing departure and arrival delays.
-- Calculating the percentage of delayed flights.
-- Investigating seasonal arrival delay patterns.
-- Comparing performance across NYC airports.
-- Exploring relationships between weather conditions and flight delays.
-- Creating interactive dashboards using Shiny or Plotly.
-
----
-
-## 📚 Data Source
-
-**Dataset:** NYC Flights 2013
-
-**R Package:** `nycflights13`
-
-**Source:** https://cran.r-project.org/package=nycflights13
-
-The dataset is publicly available through the R package.
-
----
-
-## ✅ Conclusion
-
-This project demonstrates how R and the tidyverse ecosystem can be used to analyse airline arrival punctuality through data manipulation, aggregation, and visualisation.
-
-By comparing monthly average arrival delays across four airlines, the analysis identifies variations in airline performance and highlights the months with the lowest average arrival delays.
-
-The project demonstrates practical skills in:
-
-- Data cleaning and preparation
-- Joining relational datasets
-- Data filtering and transformation
-- Grouping and summarising observations
-- Working with date variables
-- Conditional formatting
-- Data visualisation with ggplot2
-- Communicating analytical findings
-
-These skills are relevant to data analytics, business intelligence, and exploratory data analysis.
-
----
-
-## 👤 Author
-
-**Protogene Mbasabire**
-
-*Data Analysis and Visualisation Project Using R*
+- The four airlines exhibit different monthly delay patterns, suggesting that arrival punctuality is not consistent across airlines or seasons.
+- All four airlines record their lowest monthly average arrival delay in either September or October.
+- June and July are associated with comparatively high positive average arrival delays for several airlines, particularly Delta, JetBlue, and United.
+- Negative average arrival delays indicate that flights arrived earlier than scheduled on average. However, this does not imply that all flights arrived early.
+- Grouping flight-level observations by airline and month makes it easier to identify temporal patterns and compare airline performance that may not be apparent from annual averages alone.
 
 ---
 
