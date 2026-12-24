@@ -1,7 +1,7 @@
 # ✈️ NYC Flights 2013: Airline Arrival Delay Analysis
 
 ![R](https://img.shields.io/badge/R-Data%20Analysis-blue)
-![ggplot2](https://img.shields.io/badge/ggplot2-Data%20Visualization-green)
+![ggplot2](https://img.shields.io/badge/ggplot2-Data%20Vizualization-green)
 ![tidyverse](https://img.shields.io/badge/tidyverse-Data%20Manipulation-orange)
 ![Project](https://img.shields.io/badge/Project-Exploratory%20Data%20Analysis-purple)
 
@@ -79,8 +79,6 @@ Missing values were excluded when calculating monthly averages.
 
 The vizualization compares monthly average arrival delays across the four selected airlines.
 
-Each airline is displayed in a separate panel, allowing monthly patterns to be compared.
-
 ### Colour Interpretation
 
 - 🟨 **Gold:** Month with the lowest average arrival delay.
@@ -93,7 +91,7 @@ The gold bars identify the best-performing month in terms of the lowest average 
 
 ## 📈 Key Findings
 
-The visualisation reveals several patterns in airline arrival delays.
+The vizualization reveals several patterns in airline arrival delays:
 
 ### ✈️ American Airlines
 
@@ -134,6 +132,15 @@ The results highlight several important observations:
 - June and July are associated with comparatively high positive average arrival delays for several airlines, particularly Delta, JetBlue, and United.
 - Negative average arrival delays indicate that flights arrived earlier than scheduled on average. However, this does not imply that all flights arrived early.
 - Grouping flight-level observations by airline and month makes it easier to identify temporal patterns and compare airline performance that may not be apparent from annual averages alone.
+
+---
+
+## Let's Connect
+
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/protogene-mbasabire-46184a120/)
+[![ResearchGate](https://img.shields.io/badge/RESEARCHGATE-00CCBB?style=for-the-badge&logo=researchgate&logoColor=white)](https://www.researchgate.net/profile/Protogene-Mbasabire)
+
+#### 🌍 Transforming Data into Actionable Insights, Informed Decisions, and Meaningful Impact
 
 ---
 
